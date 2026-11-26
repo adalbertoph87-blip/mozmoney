@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Moz Money</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: #0b0f14;
+      color: #fff;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ===========================
+       CONTAINER
+       =========================== */
+    .app {
+      max-width: 460px;
+      margin: 0 auto;
+      padding: 0 16px;
+      min-height: 100vh;
+    }
+
+    /* ===========================
+       STEP: CRIAR CONTA
+       =========================== */
+    #stepCriarConta {
+      padding-top: 32px;
+      padding-bottom: 40px;
+    }
+
+    /* --- Logo --- */
+    .logo-area {
+      text-align: center;
+      margin-bottom: 8px;
+    }
+    .logo {
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: -0.01em;
+    }
+    .logo-moz {
+      color: #fff;
+      font-style: normal;
+    }
+    .logo-money {
+      color: #10b981;
+      font-style: italic;
+    }
+    .logo-line {
+      width: 36px;
+      height: 3px;
+      background: #10b981;
+      border-radius: 2px;
+      margin: 10px auto 28px;
+    }
+
+    /* --- Card Campanha --- */
+    .card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 16px;
+    }
+
+    .campaign-card {
+      padding: 20px 22px 22px;
+      margin-bottom: 16px;
+    }
+
+    .campaign-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .campaign-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(16,185,129,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .campaign-icon svg {
+      color: #10b981;
+    }
+
+    .campaign-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #10b981;
+      line-height: 1.3;
+    }
+
+    .campaign-name {
+      font-size: 13px;
+      font-weight: 500;
+      color: rgba(255,255,255,0.7);
+      line-height: 1.3;
+    }
+
+    .campaign-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.3;
+      margin-bottom: 4px;
+    }
+
+    .campaign-subtitle {
+      font-size: 14px;
+      font-weight: 400;
+      color: rgba(255,255,255,0.4);
+    }
+
+    /* --- Card Formulário --- */
+    .form-card {
+      padding: 24px 22px 28px;
+    }
+
+    .field-group {
+      margin-bottom: 20px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: rgba(255,255,255,0.45);
+      margin-bottom: 10px;
+    }
+
+    .text-input {
+      width: 100%;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.10);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      font-weight: 400;
+      color: #fff;
+      outline: none;
+      transition: border-color 0.25s, box-shadow 0.25s;
+    }
+
+    .text-input::placeholder {
+      color: rgba(255,255,255,0.25);
+    }
+
+    .text-input:focus {
+      border-color: rgba(16,185,129,0.5);
+      box-shadow: 0 0 0 3px rgba(16,185,129,0.08);
+    }
+
+    .text-input.error {
+      border-color: rgba(239,68,68,0.6);
+      box-shadow: 0 0 0 3px rgba(239,68,68,0.08);
+    }
+
+    /* Phone row */
+    .phone-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .phone-prefix {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(16,185,129,0.08);
+      border: 1px solid rgba(16,185,129,0.25);
+      border-radius: 12px;
+      padding: 0 16px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #10b981;
+      flex-shrink: 0;
+      min-width: 64px;
+    }
+
+    .phone-input {
+      flex: 1;
+    }
+
+    /* Protection notice */
+    .protection {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 20px;
+      margin-bottom: 24px;
+    }
+
+    .protection svg {
+      flex-shrink: 0;
+      color: rgba(255,255,255,0.3);
+    }
+
+    .protection-text {
+      font-size: 13px;
+      color: rgba(255,255,255,0.35);
+    }
+
+    /* Button */
+    .btn-submit {
+      width: 100%;
+      padding: 16px;
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      border: none;
+      border-radius: 14px;
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-submit:hover {
+      box-shadow: 0 6px 20px rgba(16,185,129,0.25);
+      transform: translateY(-1px);
+    }
+
+    .btn-submit:active {
+      transform: scale(0.98) translateY(0);
+    }
+
+    .btn-submit:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none !important;
+      box-shadow: none !important;
+    }
+
+    /* Error message */
+    .field-error {
+      font-size: 12px;
+      color: #ef4444;
+      margin-top: 6px;
+      display: none;
+    }
+
+    .field-error.show {
+      display: block;
+    }
+
+    /* ===========================
+       STEP: CUPÕES (placeholder)
+       =========================== */
+    #stepCupoes {
+      display: none;
+      padding-top: 20px;
+      padding-bottom: 40px;
+    }
+
+    /* --- Header do cupão --- */
+    .cupao-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .cupao-logo {
+      font-size: 18px;
+      font-weight: 900;
+    }
+
+    .cupao-balance {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(16,185,129,0.08);
+      border: 1px solid rgba(16,185,129,0.20);
+      border-radius: 100px;
+      padding: 6px 14px;
+    }
+
+    .cupao-balance-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: rgba(255,255,255,0.5);
+    }
+
+    .cupao-balance-value {
+      font-size: 14px;
+      font-weight: 800;
+      color: #10b981;
+    }
+
+    /* Campaign title */
+    .cupao-campaign-title {
+      text-align: center;
+      margin-bottom: 20px;
+      padding: 16px 20px;
+      background: linear-gradient(135deg, rgba(16,185,129,0.08) 0%, rgba(16,185,129,0.03) 100%);
+      border: 1px solid rgba(16,185,129,0.15);
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .cupao-campaign-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(16,185,129,0.12);
+      border: 1.5px solid rgba(16,185,129,0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #10b981;
+    }
+
+    .cupao-campaign-heading {
+      font-size: 16px;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: 0.02em;
+      line-height: 1.3;
+    }
+
+    /* Progress */
+    .cupao-progress {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .progress-label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: rgba(255,255,255,0.3);
+      margin-bottom: 10px;
+    }
+
+    .progress-dots {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .p-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.08);
+      border: 1.5px solid rgba(255,255,255,0.12);
+      transition: all 0.4s ease;
+    }
+
+    .p-dot.active {
+      background: #10b981;
+      border-color: #10b981;
+      box-shadow: 0 0 10px rgba(16,185,129,0.5);
+      width: 26px;
+      border-radius: 5px;
+    }
+
+    .p-dot.done {
+      background: #059669;
+      border-color: #059669;
+      box-shadow: 0 0 6px rgba(16,185,129,0.3);
+    }
+
+    .step-text {
+      font-size: 13px;
+      font-weight: 700;
+      color: #10b981;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* Coupon image area */
+    .cupao-img-area {
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .cupao-img-area img {
+      max-width: 280px;
+      width: 100%;
+      border-radius: 16px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+    }
+
+    .cupao-img-caption {
+      font-size: 11px;
+      color: rgba(255,255,255,0.3);
+      margin-top: 8px;
+      font-style: italic;
+    }
+
+    /* Coupon form */
+    .cupao-form-card {
+      padding: 24px 22px;
+    }
+
+    .cupao-form-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #10b981;
+      text-align: center;
+      margin-bottom: 4px;
+    }
+
+    .cupao-form-sub {
+      font-size: 12px;
+      color: rgba(255,255,255,0.3);
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .cupao-code-input {
+      width: 100%;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.10);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-family: 'Inter', monospace;
+      font-size: 20px;
+      font-weight: 700;
+      color: #fff;
+      text-align: center;
+      letter-spacing: 0.12em;
+      outline: none;
+      transition: border-color 0.25s, box-shadow 0.25s;
+    }
+
+    .cupao-code-input::placeholder {
+      color: rgba(255,255,255,0.15);
+      font-size: 15px;
+      letter-spacing: 0.05em;
+    }
+
+    .cupao-code-input:focus {
+      border-color: rgba(16,185,129,0.5);
+      box-shadow: 0 0 0 3px rgba(16,185,129,0.08);
+    }
+
+    .cupao-code-input.error {
+      border-color: rgba(239,68,68,0.6);
+    }
+
+    .cupao-code-input.ok {
+      border-color: rgba(16,185,129,0.6);
+    }
+
+    .cupao-msg {
+      font-size: 12px;
+      text-align: center;
+      margin-top: 8px;
+      min-height: 18px;
+      color: rgba(255,255,255,0.3);
+    }
+    .cupao-msg.err { color: #ef4444; }
+    .cupao-msg.ok { color: #10b981; }
+
+    .btn-validate {
+      width: 100%;
+      margin-top: 16px;
+      padding: 16px;
+      background: linear-gradient(135deg, #10b981, #059669);
+      border: none;
+      border-radius: 14px;
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+    }
+
+    .btn-validate:hover {
+      box-shadow: 0 6px 20px rgba(16,185,129,0.25);
+      transform: translateY(-1px);
+    }
+
+    .btn-validate:active {
+      transform: scale(0.98);
+    }
+
+    .btn-validate:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none !important;
+      box-shadow: none !important;
+    }
+
+    /* ===========================
+       STEP: VÍDEO / RECOMPENSA
+       =========================== */
+    .app.video-mode {
+      max-width: 600px;
+    }
+
+    #stepVideo {
+      display: none;
+      padding-top: 20px;
+      padding-bottom: 40px;
+    }
+
+    /* Video header */
+    .video-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      margin-bottom: 20px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 16px;
+    }
+
+    .video-header-left {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .video-brand-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .video-logo {
+      font-size: 18px;
+      font-weight: 900;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    .mz-flag {
+      width: 24px;
+      height: 16px;
+      border-radius: 3px;
+      overflow: hidden;
+      flex-shrink: 0;
+      display: inline-flex;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.45);
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .mz-flag svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .video-verified-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #10b981;
+      width: fit-content;
+    }
+
+    .video-verified-badge svg {
+      flex-shrink: 0;
+    }
+
+    .video-balance-pill {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      justify-content: center;
+      background: linear-gradient(135deg, rgba(16,185,129,0.12) 0%, rgba(16,185,129,0.04) 100%);
+      border: 1px solid rgba(16,185,129,0.28);
+      border-radius: 12px;
+      padding: 8px 14px;
+      flex-shrink: 0;
+    }
+
+    .video-balance-label {
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: rgba(251,191,36,0.9);
+      line-height: 1.2;
+      margin-bottom: 2px;
+    }
+
+    .video-balance-value {
+      font-size: 16px;
+      font-weight: 900;
+      color: #10b981;
+      line-height: 1.15;
+      white-space: nowrap;
+    }
+
+    /* Reward hero card */
+    .reward-card {
+      padding: 22px 20px;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+
+    .reward-icon-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    .reward-check-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(16,185,129,0.16), rgba(16,185,129,0.05));
+      border: 1.5px solid rgba(16,185,129,0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #10b981;
+    }
+
+    .reward-title {
+      font-size: 19px;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.35;
+      margin-bottom: 10px;
+    }
+
+    .reward-subtitle {
+      font-size: 14px;
+      font-weight: 400;
+      color: rgba(255,255,255,0.62);
+      line-height: 1.55;
+    }
+
+    .reward-subtitle strong {
+      color: #10b981;
+      font-weight: 700;
+    }
+
+    /* Video container (fluid, zero black bars) */
+    .video-wrapper {
+      width: 100%;
+      margin-bottom: 18px;
+      border-radius: 16px;
+      overflow: hidden;
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.09);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.45);
+      line-height: 0;
+    }
+
+    .vsl-slot {
+      width: 100%;
+      display: block;
+    }
+
+    /* Pending reward conditions card */
+    .reward-pending {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 16px 18px;
+      background: rgba(251,191,36,0.06);
+      border: 1px solid rgba(251,191,36,0.2);
+      border-radius: 14px;
+      text-align: left;
+    }
+
+    .reward-pending svg {
+      flex-shrink: 0;
+      color: #fbbf24;
+      margin-top: 2px;
+    }
+
+    .reward-pending-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #fbbf24;
+      margin-bottom: 4px;
+    }
+
+    .reward-pending-text {
+      font-size: 13px;
+      color: rgba(255,255,255,0.65);
+      line-height: 1.55;
+    }
+
+    .reward-pending-text strong {
+      color: #fff;
+      font-weight: 700;
+    }
+
+    @media (max-width: 380px) {
+      .video-header {
+        padding: 10px 12px;
+      }
+      .video-logo {
+        font-size: 16px;
+      }
+      .video-balance-pill {
+        padding: 7px 10px;
+      }
+      .video-balance-value {
+        font-size: 14px;
+      }
+      .reward-title {
+        font-size: 17px;
+      }
+    }
+
+    /* ===========================
+       TOAST
+       =========================== */
+    .toast-box {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 999;
+      display: flex;
+      justify-content: center;
+      padding: 16px;
+      pointer-events: none;
+    }
+
+    .toast {
+      pointer-events: auto;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #fff;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+      text-align: center;
+      max-width: 90%;
+      animation: toastIn 0.35s ease-out;
+    }
+    .toast.ok { background: rgba(16,185,129,0.95); }
+    .toast.err { background: rgba(239,68,68,0.95); }
+    .toast.out { animation: toastOut 0.25s ease-in forwards; }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(-30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes toastOut {
+      from { opacity: 1; }
+      to { opacity: 0; transform: translateY(-20px); }
+    }
+
+    /* ===========================
+       ANIMATIONS
+       =========================== */
+    @keyframes shake {
+      0%,100% { transform: translateX(0); }
+      15%,45%,75% { transform: translateX(-6px); }
+      30%,60%,90% { transform: translateX(6px); }
+    }
+    .shake { animation: shake 0.45s ease-in-out; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-in { animation: fadeIn 0.4s ease-out; }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding: 24px 0;
+      font-size: 11px;
+      color: rgba(255,255,255,0.12);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toast-box" id="toastBox"></div>
+
+  <div class="app">
+
+    <!-- ============================================
+         STEP 1: CRIAR CONTA
+         ============================================ -->
+    <div id="stepCriarConta">
+
+      <!-- Logo -->
+      <div class="logo-area">
+        <div class="logo">
+          <span class="logo-moz">Moz</span> <span class="logo-money">Money</span>
+        </div>
+        <div class="logo-line"></div>
+      </div>
+
+      <!-- Campaign Card -->
+      <div class="card campaign-card">
+        <div class="campaign-header">
+          <div class="campaign-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+              <polyline points="22 4 12 14.01 9 11.01"/>
+            </svg>
+          </div>
+          <div>
+            <div class="campaign-label">Campanha</div>
+            <div class="campaign-name">Moz Money</div>
+          </div>
+        </div>
+        <div class="campaign-title">Criar sua conta</div>
+        <div class="campaign-subtitle">Rápido, fácil e seguro.</div>
+      </div>
+
+      <!-- Form Card -->
+      <div class="card form-card">
+        <form id="formConta" novalidate>
+          <!-- Nome -->
+          <div class="field-group">
+            <label class="field-label" for="inputNome">Nome completo</label>
+            <input type="text" id="inputNome" class="text-input" placeholder="Ex: João Sitoe" autocomplete="name">
+            <div class="field-error" id="errNome">Por favor, insira seu nome completo.</div>
+          </div>
+
+          <!-- Telefone -->
+          <div class="field-group">
+            <label class="field-label">Número de telefone</label>
+            <div class="phone-row">
+              <div class="phone-prefix">+258</div>
+              <input type="tel" id="inputPhone" class="text-input phone-input" inputmode="numeric" placeholder="84xxxxxxx" maxlength="9">
+            </div>
+            <div class="field-error" id="errPhone">Insira um número válido de Moçambique (9 dígitos).</div>
+          </div>
+
+          <!-- Protection -->
+          <div class="protection">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+            <span class="protection-text">Seus dados estão protegidos.</span>
+          </div>
+
+          <!-- Button -->
+          <button type="submit" class="btn-submit" id="btnConta">
+            <span id="btnContaText">CRIAR CONTA</span>
+          </button>
+        </form>
+      </div>
+
+      <div class="footer">© 2026 Moz Money. Todos os direitos reservados.</div>
+    </div>
+
+    <!-- ============================================
+         STEP 2: CUPÕES (6 etapas)
+         ============================================ -->
+    <div id="stepCupoes">
+
+      <!-- Header -->
+      <div class="cupao-header">
+        <div class="cupao-logo">
+          <span class="logo-moz">Moz</span> <span class="logo-money">Money</span>
+        </div>
+        <div class="cupao-balance">
+          <span class="cupao-balance-label">Saldo:</span>
+          <span class="cupao-balance-value" id="saldoDisplay">0 MT</span>
+        </div>
+      </div>
+
+      <!-- Campaign Title -->
+      <div class="cupao-campaign-title" id="cupaoTitle">
+        <div class="cupao-campaign-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+          </svg>
+        </div>
+        <h2 class="cupao-campaign-heading">NOVA CAMPANHA MOZ MONEY LOCALIZADA!</h2>
+      </div>
+
+      <!-- Progress -->
+      <div class="cupao-progress">
+        <div class="progress-label">Progresso da campanha</div>
+        <div class="progress-dots">
+          <div class="p-dot active" id="pd1"></div>
+          <div class="p-dot" id="pd2"></div>
+          <div class="p-dot" id="pd3"></div>
+          <div class="p-dot" id="pd4"></div>
+          <div class="p-dot" id="pd5"></div>
+          <div class="p-dot" id="pd6"></div>
+        </div>
+        <div class="step-text" id="etapaLabel">Etapa 1 de 6</div>
+      </div>
+
+      <!-- Coupon Image -->
+      <div class="cupao-img-area" id="cupaoImgArea">
+        <!-- A imagem do cupão será inserida aqui -->
+      </div>
+
+      <!-- Validation Form -->
+      <div class="card cupao-form-card">
+        <div class="cupao-form-title">Código Moz Money</div>
+        <div class="cupao-form-sub">Digite os 8 dígitos do Moz Money</div>
+        <form id="formCupao" novalidate>
+          <input type="text" id="inputCodigo" class="cupao-code-input" inputmode="numeric" placeholder="________" maxlength="8" autocomplete="off" spellcheck="false">
+          <div class="cupao-msg" id="cupaoMsg">Insira o código apresentado no cupão acima.</div>
+          <button type="submit" class="btn-validate" id="btnValidar">Validar Moz Money</button>
+        </form>
+      </div>
+
+      <div class="footer">© 2026 Moz Money. Todos os direitos reservados.</div>
+    </div>
+
+    <!-- ============================================
+         STEP 3: PÁGINA DE VÍDEO MOZ MONEY
+         ============================================ -->
+    <div id="stepVideo">
+
+      <!-- Cabeçalho -->
+      <div class="video-header">
+        <div class="video-header-left">
+          <div class="video-brand-row">
+            <div class="video-logo">
+              <span class="logo-moz">Moz</span> <span class="logo-money">Money</span>
+            </div>
+            <!-- Bandeira de Moçambique -->
+            <span class="mz-flag" title="Moçambique" aria-label="Bandeira de Moçambique">
+              <svg viewBox="0 0 36 24" xmlns="http://www.w3.org/2000/svg">
+                <rect width="36" height="24" fill="#007168"/>
+                <rect y="7" width="36" height="10" fill="#fff"/>
+                <rect y="8.2" width="36" height="7.6" fill="#000"/>
+                <rect y="17" width="36" height="7" fill="#FCE100"/>
+                <polygon points="0,0 15.5,12 0,24" fill="#D21034"/>
+                <polygon points="5.3,8.7 6.1,11.1 8.6,11.1 6.6,12.6 7.3,15 5.3,13.5 3.3,15 4,12.6 2,11.1 4.5,11.1" fill="#FCE100"/>
+              </svg>
+            </span>
+          </div>
+          <div class="video-verified-badge" id="videoVerifiedBadge">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+              <polyline points="22 4 12 14.01 9 11.01"/>
+            </svg>
+            <span>Conta verificada</span>
+          </div>
+        </div>
+
+        <div class="video-balance-pill" aria-label="Recompensa pendente de 15.000 MZN">
+          <span class="video-balance-label">Recompensa pendente</span>
+          <span class="video-balance-value" id="videoRewardValue">15.000 MZN</span>
+        </div>
+      </div>
+
+      <!-- Conteúdo Principal -->
+      <div class="card reward-card">
+        <div class="reward-icon-row">
+          <div class="reward-check-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+              <polyline points="22 4 12 14.01 9 11.01"/>
+            </svg>
+          </div>
+        </div>
+        <h1 class="reward-title">Parabéns! Seu cadastro foi aprovado e está disponível.</h1>
+        <p class="reward-subtitle">Assista ao vídeo de apenas 4 minutos para conhecer como receber sua recompensa.</p>
+      </div>
+
+      <!-- Vídeo VSL -->
+      <div class="video-wrapper">
+        <div class="vsl-slot" id="vslSlot">
+          <div id="ifr_6b081f85e7a423237ded670b_wrapper" style="margin: 0 auto; width: 100%;">
+            <div style="position: relative; padding: 56.25% 0 0 0;" id="ifr_6b081f85e7a423237ded670b_aspect">
+              <iframe frameborder="0" allowfullscreen src="about:blank" id="ifr_6b081f85e7a423237ded670b" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; display: block;" referrerpolicy="origin"></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Aviso de Recompensa Pendente e Condições -->
+      <div class="reward-pending">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="12" y1="8" x2="12" y2="12"/>
+          <line x1="12" y1="16" x2="12.01" y2="16"/>
+        </svg>
+        <div>
+          <div class="reward-pending-title">Recompensa pendente — Condições</div>
+          <p class="reward-pending-text">
+            O valor de <strong>15.000 MZN</strong> encontra-se identificado como <strong>recompensa pendente</strong> e ainda não está disponível para levantamento imediato. Assista ao vídeo completo acima para conhecer todas as condições e os passos necessários para a liberação e recebimento da sua recompensa.
+          </p>
+        </div>
+      </div>
+
+      <div class="footer">© 2026 Moz Money. Todos os direitos reservados.</div>
+    </div>
+
+  </div>
+
+  <script>
+    // =============================================
+    // CONFIGURAÇÃO DOS CUPÕES
+    // 6 cupões configurados com imagens e códigos
+    // =============================================
+    const CUPOES = [
+      { code: '95318472', reward: 2500, img: 'cupao1-cocacola.jpg', brand: 'Coca-Cola' },
+      { code: '62849317', reward: 3000, img: 'cupao2-petromoc.jpg', brand: 'Petromoc' },
+      { code: '73528164', reward: 2000, img: 'cupao3-mpesa.jpg', brand: 'M-Pesa' },
+      { code: '38154927', reward: 3500, img: 'cupao4-edm.jpg', brand: 'EDM' },
+      { code: '27594386', reward: 2800, img: 'cupao5-shoprite.jpg', brand: 'Shoprite' },
+      { code: '84261935', reward: 4000, img: 'cupao6-vodacom.jpg', brand: 'Vodacom' }
+    ];
+
+    // =============================================
+    // STATE
+    // =============================================
+    let saldo = 0;
+    let etapa = 0; // 0-based index into CUPOES
+
+    // =============================================
+    // TOAST
+    // =============================================
+    function toast(msg, type) {
+      const box = document.getElementById('toastBox');
+      const t = document.createElement('div');
+      t.className = 'toast ' + type;
+      t.textContent = msg;
+      box.appendChild(t);
+      setTimeout(() => { t.classList.add('out'); setTimeout(() => t.remove(), 250); }, 3000);
+    }
+
+    // =============================================
+    // CRIAR CONTA
+    // =============================================
+    const formConta = document.getElementById('formConta');
+    const inputNome = document.getElementById('inputNome');
+    const inputPhone = document.getElementById('inputPhone');
+    const errNome = document.getElementById('errNome');
+    const errPhone = document.getElementById('errPhone');
+    const btnConta = document.getElementById('btnConta');
+    const btnContaText = document.getElementById('btnContaText');
+
+    // Only digits in phone
+    inputPhone.addEventListener('input', () => {
+      inputPhone.value = inputPhone.value.replace(/\D/g, '').slice(0, 9);
+    });
+
+    // Clear errors on focus
+    inputNome.addEventListener('focus', () => { inputNome.classList.remove('error'); errNome.classList.remove('show'); });
+    inputPhone.addEventListener('focus', () => { inputPhone.classList.remove('error'); errPhone.classList.remove('show'); });
+
+    formConta.addEventListener('submit', (e) => {
+      e.preventDefault();
+      let ok = true;
+
+      // Validate name (at least 2 words)
+      const nome = inputNome.value.trim();
+      if (!nome || nome.split(/\s+/).filter(w => w.length > 0).length < 2) {
+        inputNome.classList.add('error');
+        errNome.classList.add('show');
+        ok = false;
+      }
+
+      // Validate phone (9 digits, starts with 8x)
+      const tel = inputPhone.value.replace(/\D/g, '');
+      if (tel.length !== 9 || !/^8[2-7]\d{7}$/.test(tel)) {
+        inputPhone.classList.add('error');
+        errPhone.classList.add('show');
+        ok = false;
+      }
+
+      if (!ok) {
+        toast('Por favor, corrija os campos marcados.', 'err');
+        return;
+      }
+
+      // Success
+      btnConta.disabled = true;
+      btnContaText.textContent = 'CRIANDO CONTA...';
+
+      setTimeout(() => {
+        btnContaText.innerHTML = '✓ CONTA CRIADA';
+        toast('Conta criada com sucesso!', 'ok');
+
+        // Save to localStorage
+        localStorage.setItem('mozMoneyUser', JSON.stringify({
+          name: nome,
+          phone: '+258' + tel,
+          balance: 0,
+          step: 0,
+          createdAt: new Date().toISOString()
+        }));
+
+        // Transition to cupões after short delay
+        setTimeout(() => {
+          if (CUPOES.length > 0) {
+            showCupoes();
+          } else {
+            toast('Aguardando configuração dos cupões.', 'ok');
+          }
+        }, 1500);
+      }, 1200);
+    });
+
+    // =============================================
+    // CUPÕES
+    // =============================================
+    function showCupoes() {
+      document.getElementById('stepCriarConta').style.display = 'none';
+      document.getElementById('stepCupoes').style.display = 'block';
+      document.getElementById('stepCupoes').classList.add('fade-in');
+      updateCupaoUI();
+    }
+
+    function updateCupaoUI() {
+      // Balance
+      document.getElementById('saldoDisplay').textContent = saldo.toLocaleString('pt-MZ') + ' MT';
+
+      if (etapa >= CUPOES.length) {
+        showConclusao();
+        return;
+      }
+
+      const cup = CUPOES[etapa];
+
+      // Step label
+      document.getElementById('etapaLabel').textContent = 'Etapa ' + (etapa + 1) + ' de 6';
+
+      // Dots
+      for (let i = 1; i <= 6; i++) {
+        const d = document.getElementById('pd' + i);
+        d.className = 'p-dot';
+        if (i - 1 < etapa) d.classList.add('done');
+        else if (i - 1 === etapa) d.classList.add('active');
+      }
+
+      // Image
+      const imgArea = document.getElementById('cupaoImgArea');
+      imgArea.innerHTML = '<img src="' + cup.img + '" alt="Cupão etapa ' + (etapa + 1) + '">' +
+                          '<div class="cupao-img-caption">Cartão ilustrativo</div>';
+
+      // Reset form
+      document.getElementById('inputCodigo').value = '';
+      document.getElementById('inputCodigo').className = 'cupao-code-input';
+      document.getElementById('cupaoMsg').textContent = 'Insira o código apresentado no cupão acima.';
+      document.getElementById('cupaoMsg').className = 'cupao-msg';
+      document.getElementById('btnValidar').disabled = false;
+      document.getElementById('btnValidar').textContent = 'Validar Moz Money';
+      document.getElementById('btnValidar').style.background = '';
+    }
+
+    // Validation form
+    const formCupao = document.getElementById('formCupao');
+    const inputCodigo = document.getElementById('inputCodigo');
+
+    inputCodigo.addEventListener('input', () => {
+      inputCodigo.value = inputCodigo.value.replace(/\D/g, '').slice(0, 8);
+    });
+
+    inputCodigo.addEventListener('focus', () => {
+      inputCodigo.className = 'cupao-code-input';
+      document.getElementById('cupaoMsg').textContent = 'Insira o código apresentado no cupão acima.';
+      document.getElementById('cupaoMsg').className = 'cupao-msg';
+    });
+
+    formCupao.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (etapa >= CUPOES.length) return;
+
+      const cup = CUPOES[etapa];
+      const code = inputCodigo.value.trim();
+
+      if (code.length !== 8) {
+        inputCodigo.className = 'cupao-code-input error';
+        inputCodigo.classList.add('shake');
+        setTimeout(() => inputCodigo.classList.remove('shake'), 450);
+        document.getElementById('cupaoMsg').textContent = 'O código deve ter 8 dígitos.';
+        document.getElementById('cupaoMsg').className = 'cupao-msg err';
+        toast('Código incompleto.', 'err');
+        return;
+      }
+
+      if (code !== cup.code) {
+        inputCodigo.className = 'cupao-code-input error';
+        inputCodigo.classList.add('shake');
+        setTimeout(() => inputCodigo.classList.remove('shake'), 450);
+        document.getElementById('cupaoMsg').textContent = 'Código incorreto. Verifique e tente novamente.';
+        document.getElementById('cupaoMsg').className = 'cupao-msg err';
+        toast('Código incorreto.', 'err');
+        return;
+      }
+
+      // CORRECT
+      inputCodigo.className = 'cupao-code-input ok';
+      document.getElementById('cupaoMsg').textContent = '✓ Código correcto!';
+      document.getElementById('cupaoMsg').className = 'cupao-msg ok';
+      const btn = document.getElementById('btnValidar');
+      btn.disabled = true;
+      btn.textContent = 'Validando...';
+
+      setTimeout(() => {
+        saldo += cup.reward;
+
+        // Animate balance
+        const sv = document.getElementById('saldoDisplay');
+        sv.textContent = saldo.toLocaleString('pt-MZ') + ' MT';
+        sv.style.transform = 'scale(1.2)';
+        sv.style.transition = 'transform 0.3s';
+        setTimeout(() => sv.style.transform = 'scale(1)', 300);
+
+        toast('✓ Cupão validado! +' + cup.reward.toLocaleString('pt-MZ') + ' MT', 'ok');
+
+        btn.textContent = '✓ Validado';
+        btn.style.background = 'linear-gradient(135deg, #047857, #064e3b)';
+
+        // Save
+        const saved = JSON.parse(localStorage.getItem('mozMoneyUser') || '{}');
+        saved.balance = saldo;
+        saved.step = etapa + 1;
+        localStorage.setItem('mozMoneyUser', JSON.stringify(saved));
+
+        // Next step
+        setTimeout(() => {
+          etapa++;
+          updateCupaoUI();
+        }, 2000);
+      }, 1200);
+    });
+
+    // =============================================
+    // PÁGINA DE VÍDEO (APÓS 6ª ETAPA)
+    // =============================================
+    let vslInitialized = false;
+
+    function initVslPlayer() {
+      if (vslInitialized) return;
+      vslInitialized = true;
+
+      // Carrega o SDK do ConverteAI Smartplayer v4
+      if (!document.querySelector('script[src="https://scripts.converteai.net/lib/js/smartplayer-wc/v4/sdk.js"]')) {
+        const s = document.createElement('script');
+        s.src = 'https://scripts.converteai.net/lib/js/smartplayer-wc/v4/sdk.js';
+        s.async = true;
+        document.head.appendChild(s);
+      }
+
+      // Carrega a VSL no iframe com os parâmetros originais
+      const iframe = document.getElementById('ifr_6b081f85e7a423237ded670b');
+      if (iframe) {
+        iframe.src = 'https://scripts.converteai.net/6d58978f-8af7-41f2-bb7b-7e72f9865f1d/players/6b081f85e7a423237ded670b/v4/embed.html'
+          + (location.search || '?')
+          + '&vl=' + encodeURIComponent(location.href);
+      }
+    }
+
+    function showConclusao() {
+      document.getElementById('stepCriarConta').style.display = 'none';
+      document.getElementById('stepCupoes').style.display = 'none';
+
+      const appEl = document.querySelector('.app');
+      if (appEl) appEl.classList.add('video-mode');
+
+      const stepVideo = document.getElementById('stepVideo');
+      stepVideo.style.display = 'block';
+      stepVideo.classList.add('fade-in');
+
+      // Mantém estritamente 15.000 MZN sem acrescentar outro valor
+      document.getElementById('videoRewardValue').textContent = '15.000 MZN';
+
+      // Inicializa o vídeo VSL apenas quando esta etapa é exibida
+      initVslPlayer();
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+
+</body>
+</html>
